@@ -1,0 +1,17 @@
+from tkinter import*
+from time import strftime
+from tkinter.ttk import*
+
+window = Tk()
+window.title('Clock')
+
+def time():
+    a = strftime('%H:%M:%S %p')
+    l1.config(text = a)
+    l1.after(1000, time)
+
+l1 = Label(window, font = ('Calibri', 40, 'bold'), foreground = 'white', background = 'orange')
+l1.pack(anchor = 'center')
+time()
+
+window.mainloop()
